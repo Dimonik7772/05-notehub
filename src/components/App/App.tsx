@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import fettchNotes from "../../services/noteService";
+import fetchNotes from "../../services/noteService";
 import { NoteList } from "../NoteList/NoteList";
 import css from "./App.module.css";
 import Modal from "../Modal/Modal";
 import NoteForm from "../NoteForm/NoteForm";
-import Pagination from "../Pagination/pagination";
+import Pagination from "../Pagination/p";
 import Loader from "../Loader/Loader";
 import SearchBox from "../SearchBox/SearchBox";
 function App() {
@@ -16,22 +16,24 @@ function App() {
 
    const { data, isLoading, isError } = useQuery({
       queryKey: ["Notes", currentPage, inputTopic],
-      queryFn: () => fettchNotes(currentPage, inputTopic),
+      queryFn: () => fetchNotes(currentPage, inputTopic),
       placeholderData: keepPreviousData,
    });
    const openModal = () => setIsModalOpen(true);
    const closeModal = () => setIsModalOpen(false);
 
-   const changeTopic = useDebouncedCallback(
-      (event) => setInputTopic(event.target.value),
-      300,
-   );
-
+   const changeValue = useDebouncedCallback((value: string) => {
+      setInputTopic(value);
+      setCurrentPage(1);
+   }, 300);
    const totalPage: number = data?.totalPages ?? 0;
    return (
       <div className={css.app}>
          <header className={css.toolbar}>
-            <SearchBox topic={inputTopic} changeTopic={changeTopic} />
+            <SearchBox value={inputTopic} onChange={changeValue} />
+            {data && data.notes.length < 1 && (
+               <p className={css.text}>Nothing was found on your request</p>
+            )}
             {isError && (
                <p className={css.text}>
                   Something went wrong,Please try again later

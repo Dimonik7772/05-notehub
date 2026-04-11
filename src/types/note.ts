@@ -1,11 +1,12 @@
 export interface Note {
    id: string;
    title: string;
-   content: "This is a sample note content.";
-
+   content: string;
+   createdAt: string;
+   updatedAt: string;
    tag: "Work" | "Personal" | "Meeting" | "Shopping" | "Todo";
 }
-export interface OrderFormValues {
+export interface NoteFormValues {
    title: string;
    content: string;
    tag: "Work" | "Personal" | "Meeting" | "Shopping" | "Todo";

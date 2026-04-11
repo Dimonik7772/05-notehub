@@ -1,5 +1,5 @@
 import css from "./NoteForm.module.css";
-import type { OrderFormValues } from "../../types/note";
+import type { NoteFormValues } from "../../types/note";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Field, Form, Formik, ErrorMessage, type FormikHelpers } from "formik";
 import * as Yup from "yup";
@@ -8,7 +8,7 @@ import { createNote } from "../../services/noteService";
 interface NoteFormProps {
    onClose: () => void;
 }
-const initialValues: OrderFormValues = {
+const initialValues: NoteFormValues = {
    title: "",
    content: "",
    tag: "Todo",
@@ -19,7 +19,7 @@ const NoteFormValidationSchema = Yup.object().shape({
       .min(3, "Title is too short min 3 chars")
       .max(50)
       .required("This is a required field"),
-   content: Yup.string().min(3).max(500).required(),
+   content: Yup.string().max(500),
    tag: Yup.string()
       .oneOf(["Work", "Personal", "Meeting", "Shopping", "Todo"])
       .required(),
@@ -30,9 +30,10 @@ export default function NoteForm({ onClose }: NoteFormProps) {
    const mutation = useMutation({
       mutationFn: createNote,
    });
+
    const handleSubmit = (
-      values: OrderFormValues,
-      actions: FormikHelpers<OrderFormValues>,
+      values: NoteFormValues,
+      actions: FormikHelpers<NoteFormValues>,
    ) => {
       mutation.mutate(values, {
          onSuccess: () => {

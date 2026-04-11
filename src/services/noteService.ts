@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { Note, OrderFormValues } from "../types/note";
+import type { Note, NoteFormValues } from "../types/note";
 
 axios.defaults.baseURL = "https://notehub-public.goit.study/api";
 axios.defaults.headers.common["Authorization"] =
@@ -12,7 +12,7 @@ interface ApiResponse {
    notes: Note[];
    totalPages: number;
 }
-export default async function fettchNotes(page: number = 1, search: string) {
+export default async function fetchNotes(page: number = 1, search?: string) {
    const response = await axios.get<ApiResponse>("/notes", {
       params: {
          search,
@@ -21,11 +21,11 @@ export default async function fettchNotes(page: number = 1, search: string) {
    });
    return response.data;
 }
-export const createNote = async (newNote: OrderFormValues) => {
+export const createNote = async (newNote: NoteFormValues) => {
    const response = await axios.post<Note>("/notes", newNote);
    return response.data;
 };
 export const deleteNote = async (noteId: string) => {
-   const response = await axios.delete<Node>(`/notes/${noteId}`);
+   const response = await axios.delete<Note>(`/notes/${noteId}`);
    return response.data;
 };
