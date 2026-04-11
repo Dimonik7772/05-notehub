@@ -6,7 +6,7 @@ import { NoteList } from "../NoteList/NoteList";
 import css from "./App.module.css";
 import Modal from "../Modal/Modal";
 import NoteForm from "../NoteForm/NoteForm";
-import Pagination from "../Pagination/p";
+import Pagination from "../Pagination/Pagination";
 import Loader from "../Loader/Loader";
 import SearchBox from "../SearchBox/SearchBox";
 function App() {
